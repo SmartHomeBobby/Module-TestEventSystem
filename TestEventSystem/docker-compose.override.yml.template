@@ -1,0 +1,7 @@
+services:
+  test-event-system:
+    environment:
+      - TestEventSystem_Mqtt__Server=tower # Replace with your target mosquitto host
+      - TestEventSystem_Mqtt__Username=smarthomebobby
+      - TestEventSystem_Mqtt__Password=yourPassword123
+      - TestEventSystem_Mqtt__ClientId=TestEventSystemOverride

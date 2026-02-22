@@ -1,0 +1,15 @@
+services:
+  test-event-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: test-event-system
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+      - TestEventSystem_Mqtt__Server=mosquitto
+      - TestEventSystem_Mqtt__Port=1883
+      - TestEventSystem_Mqtt__PublishTopic=test/events/cron
+      - TestEventSystem_Mqtt__PublishCron=*/10 * * * * *
+      - TestEventSystem_Mqtt__SubscribeTopic=#
+      - TestEventSystem_Mqtt__ClientId=TestEventSystemDefault
